@@ -3,123 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cửa Hàng Thời Trang Nam Nữ</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>REDWHITE FASHION - Cửa Hàng Thời Trang Online</title>
     <style>
-        /* --- CẤU HÌNH TONE MÀU ĐỎ - TRẮNG --- */
-        :root {
-            --primary-red: #d32f2f;
-            --dark-red: #9a0007;
-            --light-red: #ffebee;
-            --white: #ffffff;
-            --gray-bg: #f8f9fa;
-            --text-color: #333333;
-            --border-color: #e0e0e0;
-        }
-
+        /* --- RESET & BASIC STYLES --- */
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: var(--gray-bg);
-            color: var(--text-color);
+            background-color: #f8f9fa;
+            color: #333;
             line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
         /* --- HEADER & NAVIGATION --- */
         header {
-            background-color: var(--white);
+            background-color: #ffffff;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
         }
 
         .header-container {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             padding: 15px 20px;
         }
 
         .logo {
             font-size: 24px;
-            font-weight: bold;
-            color: var(--primary-red);
-            text-transform: uppercase;
-            text-decoration: none;
+            font-weight: 700;
+            color: #d90429;
+            letter-spacing: 1px;
         }
 
-        .search-box {
+        .search-bar {
             display: flex;
-            flex: 1;
-            max-width: 400px;
-            margin: 0 20px;
+            flex: 0 1 400px;
         }
 
-        .search-box input {
+        .search-bar input {
             width: 100%;
             padding: 8px 15px;
-            border: 2px solid var(--primary-red);
+            border: 1px solid #ddd;
             border-radius: 4px 0 0 4px;
             outline: none;
         }
 
-        .search-box button {
-            background-color: var(--primary-red);
-            color: var(--white);
+        .search-bar button {
+            padding: 8px 15px;
+            background-color: #d90429;
+            color: white;
             border: none;
-            padding: 0 15px;
             border-radius: 0 4px 4px 0;
             cursor: pointer;
+            transition: background 0.3s;
         }
 
-        .header-actions {
+        .search-bar button:hover {
+            background-color: #ef233c;
+        }
+
+        .user-actions {
             display: flex;
-            align-items: center;
             gap: 15px;
+            align-items: center;
         }
 
         .btn-auth {
-            background-color: transparent;
-            color: var(--primary-red);
-            border: 1px solid var(--primary-red);
             padding: 6px 12px;
+            border: 1px solid #d90429;
             border-radius: 4px;
-            cursor: pointer;
+            color: #d90429;
             font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
         }
 
         .btn-auth:hover {
-            background-color: var(--light-red);
+            background-color: #d90429;
+            color: white;
         }
 
         .cart-icon {
             position: relative;
-            color: var(--primary-red);
-            font-size: 22px;
-            text-decoration: none;
+            font-size: 20px;
+            cursor: pointer;
         }
 
         .cart-badge {
             position: absolute;
             top: -8px;
             right: -10px;
-            background-color: var(--primary-red);
-            color: var(--white);
+            background-color: #d90429;
+            color: white;
             font-size: 11px;
+            font-weight: bold;
             padding: 2px 6px;
             border-radius: 50%;
         }
 
+        /* --- NAVBAR MENU --- */
         nav {
-            background-color: var(--primary-red);
+            background-color: #d90429;
         }
 
         .nav-links {
@@ -127,76 +125,112 @@
             margin: 0 auto;
             display: flex;
             list-style: none;
+            padding: 0 20px;
         }
 
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            padding: 12px 20px;
+        .nav-links li a {
             display: block;
-            font-weight: 500;
+            padding: 12px 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.3s;
         }
 
-        .nav-links a:hover {
-            background-color: var(--dark-red);
+        .nav-links li a:hover {
+            background-color: #ef233c;
         }
 
-        /* --- HERO BANNER --- */
-        .hero {
-            background-color: var(--light-red);
+        /* --- BANNER HERO --- */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
             text-align: center;
-            padding: 50px 20px;
-            border-bottom: 3px solid var(--primary-red);
+            padding: 0 20px;
         }
 
-        .hero h1 {
-            color: var(--dark-red);
-            font-size: 36px;
+        .hero-banner h1 {
+            font-size: 38px;
             margin-bottom: 10px;
+            text-transform: uppercase;
         }
 
-        /* --- CONTAINER SẢN PHẨM --- */
+        .hero-banner p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn-shop-now {
+            padding: 10px 25px;
+            background-color: #ffffff;
+            color: #d90429;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-shop-now:hover {
+            transform: scale(1.05);
+            background-color: #f8f9fa;
+        }
+
+        /* --- PRODUCT SECTION --- */
         .main-container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 40px auto;
             padding: 0 20px;
         }
 
         .section-title {
-            font-size: 24px;
-            color: var(--dark-red);
-            border-bottom: 2px solid var(--primary-red);
-            padding-bottom: 8px;
-            margin: 40px 0 20px 0;
-            text-transform: uppercase;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 30px;
+            position: relative;
+            color: #2b2d42;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #d90429;
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
         }
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
         }
 
         .product-card {
-            background: var(--white);
-            border: 1px solid var(--border-color);
+            background: white;
             border-radius: 8px;
             overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
         }
 
         .product-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
         }
 
         .product-img {
             width: 100%;
-            height: 250px;
+            height: 280px;
             object-fit: cover;
-            background-color: #eee;
         }
 
         .product-info {
@@ -207,168 +241,119 @@
         }
 
         .product-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            color: #2b2d42;
         }
 
         .product-desc {
             font-size: 13px;
-            color: #666;
-            margin-bottom: 10px;
+            color: #6c757d;
+            margin-bottom: 12px;
             flex-grow: 1;
         }
 
         .product-price {
-            color: var(--primary-red);
-            font-weight: bold;
-            font-size: 18px;
-            margin-bottom: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #d90429;
+            margin-bottom: 12px;
         }
 
         .product-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .btn-add-cart, .btn-buy {
+            flex: 1;
+            padding: 8px 0;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
         }
 
         .btn-add-cart {
-            flex: 1;
-            background: var(--white);
-            color: var(--primary-red);
-            border: 1px solid var(--primary-red);
-            padding: 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 13px;
+            background-color: #edf2f4;
+            color: #2b2d42;
         }
 
         .btn-add-cart:hover {
-            background-color: var(--light-red);
+            background-color: #8d99ae;
+            color: white;
         }
 
         .btn-buy {
-            flex: 1;
-            background: var(--primary-red);
-            color: var(--white);
-            border: none;
-            padding: 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 13px;
+            background-color: #d90429;
+            color: white;
         }
 
         .btn-buy:hover {
-            background-color: var(--dark-red);
-        }
-
-        /* --- BẢNG ĐÁNH GIÁ CỦA KHÁCH HÀNG --- */
-        .reviews-section {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 8px;
-            margin-top: 50px;
-            border-top: 4px solid var(--primary-red);
-        }
-
-        .satisfaction-score {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            background: var(--light-red);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }
-
-        .score-num {
-            font-size: 48px;
-            font-weight: bold;
-            color: var(--primary-red);
-        }
-
-        .stars {
-            color: #ffc107;
-            font-size: 20px;
-        }
-
-        .review-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .review-card {
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            border-radius: 6px;
-        }
-
-        .reviewer-name {
-            font-weight: bold;
-            margin-bottom: 5px;
+            background-color: #ef233c;
         }
 
         /* --- FOOTER --- */
         footer {
-            background: var(--dark-red);
-            color: var(--white);
-            text-align: center;
-            padding: 20px;
-            margin-top: 50px;
+            background-color: #2b2d42;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
         }
 
-        /* --- FORM ĐĂNG NHẬP / ĐĂNG KÝ (MODAL MẪU) --- */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
         }
 
-        .modal-content {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 8px;
-            width: 350px;
-            position: relative;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 10px; right: 15px;
-            cursor: pointer;
-            font-size: 20px;
-        }
-
-        .form-group {
+        .footer-col h4 {
+            font-size: 18px;
             margin-bottom: 15px;
+            color: #edf2f4;
         }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
+        .footer-col p, .footer-col li {
+            font-size: 14px;
+            color: #8d99ae;
+            margin-bottom: 8px;
+            list-style: none;
         }
 
-        .form-group input {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #3d405b;
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #8d99ae;
         }
 
-        .btn-submit {
-            width: 100%;
-            background: var(--primary-red);
-            color: var(--white);
-            padding: 10px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-banner h1 {
+                font-size: 26px;
+            }
         }
     </style>
 </head>
@@ -377,55 +362,52 @@
     <!-- HEADER -->
     <header>
         <div class="header-container">
-            <a href="#" class="logo">RedWhite Fashion</a>
-            
-            <!-- Thanh tìm kiếm -->
-            <div class="search-box">
-                <input type="text" placeholder="Tìm kiếm sản phẩm quần áo...">
-                <button><i class="fas fa-search"></i></button>
+            <div class="logo">REDWHITE FASHION</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm trang phục, áo quần...">
+                <button>Tìm kiếm</button>
             </div>
-
-            <!-- Hành động tài khoản & Giỏ hàng -->
-            <div class="header-actions">
-                <button class="btn-auth" onclick="openModal('loginModal')">Đăng Nhập</button>
-                <button class="btn-auth" onclick="openModal('registerModal')">Đăng Ký</button>
-                <a href="#cart" class="cart-icon">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-badge">0</span>
-                </a>
+            <div class="user-actions">
+                <a href="#" class="btn-auth">Đăng Nhập</a>
+                <a href="#" class="btn-auth">Đăng Ký</a>
+                <div class="cart-icon" title="Giỏ hàng">
+                    🛒 <span class="cart-badge">30</span>
+                </div>
             </div>
         </div>
-
-        <!-- DANH MỤC THỜI TRANG -->
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#new">Thời Trang Mới</a></li>
-                <li><a href="#trending">Thịnh Hành</a></li>
-                <li><a href="#sale">Giảm Giá</a></li>
-                <li><a href="#reviews">Đánh Giá Khách Hàng</a></li>
-            </ul>
-        </nav>
     </header>
 
+    <!-- MENU ĐIỀU HƯỚNG -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#">Trang Chủ</a></li>
+            <li><a href="#">Thời Trang Nam</a></li>
+            <li><a href="#">Thời Trang Nữ</a></li>
+            <li><a href="#">Áo Khoác & Blazer</a></li>
+            <li><a href="#">Đầm & Váy</a></li>
+            <li><a href="#">Giảm Giá Hot</a></li>
+        </ul>
+    </nav>
+
     <!-- HERO BANNER -->
-    <section class="hero">
-        <h1>Bộ Sưu Tập Thời Trang Đỏ & Trắng</h1>
-        <p>Phong cách trẻ trung, hiện đại và bùng nổ xu hướng</p>
+    <section class="hero-banner">
+        <h1>Bộ Sưu Tập Thời Trang 2026</h1>
+        <p>Hơn 30 mẫu trang phục mới nhất - Phong cách hiện đại & Sang trọng</p>
+        <a href="#products" class="btn-shop-now">Khám Phá Ngay</a>
     </section>
 
-    <main class="main-container">
-
-        <!-- ================= MỤC 1: THỜI TRANG MỚI (10 SẢN PHẨM) ================= -->
-        <h2 class="section-title" id="new">🔥 Thời Trang Mới</h2>
+    <!-- DANH SÁCH 30 SẢN PHẨM -->
+    <main class="main-container" id="products">
+        <h2 class="section-title">Bộ Sưu Tập 30 Sản Phẩm Nổi Bật</h2>
+        
         <div class="product-grid">
-
             <!-- Sản phẩm 1 -->
             <div class="product-card">
-                <img src="an1.jfif" alt="Sản phẩm 1" class="product-img">
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80" alt="Áo thun nam" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Thun Red Style 01</div>
-                    <div class="product-desc">Chất liệu cotton 100% thoáng mát, form rộng unisex trẻ trung.</div>
-                    <div class="product-price">250.000đ</div>
+                    <div class="product-title">Áo Thun Cotton Basic Nam</div>
+                    <div class="product-desc">Thấm hút mồ hôi tốt, co giãn 4 chiều.</div>
+                    <div class="product-price">199.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -435,11 +417,11 @@
 
             <!-- Sản phẩm 2 -->
             <div class="product-card">
-                <img src="an2.jfif" alt="Sản phẩm 2" class="product-img">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=500&q=80" alt="Áo polo nam" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Sơ Mi Trắng Cao Cấp</div>
-                    <div class="product-desc">Thiết kế công sở thanh lịch, chống nhăn hiệu quả.</div>
-                    <div class="product-price">320.000đ</div>
+                    <div class="product-title">Áo Polo Nam Cổ Bẻ</div>
+                    <div class="product-desc">Phong cách thể thao, chất vải cá sấu cao cấp.</div>
+                    <div class="product-price">280.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -449,11 +431,11 @@
 
             <!-- Sản phẩm 3 -->
             <div class="product-card">
-                <img src="an3.jfif" alt="Sản phẩm 3" class="product-img">
+                <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=500&q=80" alt="Áo sơ mi trắng" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Khoác Hoodie Bold</div>
-                    <div class="product-desc">Nỉ ngoại dày dặn, giữ ấm tốt cho mùa thu đông.</div>
-                    <div class="product-price">450.000đ</div>
+                    <div class="product-title">Áo Sơ Mi Trắng Công Sở</div>
+                    <div class="product-desc">Vải lụa chống nhăn, tay dài lịch lãm.</div>
+                    <div class="product-price">350.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -463,11 +445,11 @@
 
             <!-- Sản phẩm 4 -->
             <div class="product-card">
-                <img src="an4.jfif" alt="Sản phẩm 4" class="product-img">
+                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80" alt="Quần jeans nam" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Jean Nữ Trắng Suông</div>
-                    <div class="product-desc">Dáng cạp cao tôn dáng, chất denim co giãn nhẹ.</div>
-                    <div class="product-price">390.000đ</div>
+                    <div class="product-title">Quần Jeans Slimfit Đen</div>
+                    <div class="product-desc">Denim co giãn tốt, bền màu theo thời gian.</div>
+                    <div class="product-price">420.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -477,11 +459,11 @@
 
             <!-- Sản phẩm 5 -->
             <div class="product-card">
-                <img src="an5.webp" alt="Sản phẩm 5" class="product-img">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80" alt="Áo khoác bomber" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Váy Đầm Nổi Bật</div>
-                    <div class="product-desc">Thiết kế xòe nhẹ sang trọng, phù hợp dự tiệc và sự kiện.</div>
-                    <div class="product-price">580.000đ</div>
+                    <div class="product-title">Áo Khoác Bomber Unisex</div>
+                    <div class="product-desc">Chất liệu dù 2 lớp chống gió, giữ ấm tốt.</div>
+                    <div class="product-price">490.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -491,11 +473,11 @@
 
             <!-- Sản phẩm 6 -->
             <div class="product-card">
-                <img src="an6.jfif" alt="Sản phẩm 6" class="product-img">
+                <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=500&q=80" alt="Áo khoác denim" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Polo Nam</div>
-                    <div class="product-desc">Phong cách thể thao lịch lãm, vải cá sấu co giãn 4 chiều.</div>
-                    <div class="product-price">280.000đ</div>
+                    <div class="product-title">Áo Khoác Jeans Vintage</div>
+                    <div class="product-desc">Phong cách bụi bặm, đường may chắc chắn.</div>
+                    <div class="product-price">550.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -505,11 +487,11 @@
 
             <!-- Sản phẩm 7 -->
             <div class="product-card">
-                <img src="an7.jfif" alt="Sản phẩm 7" class="product-img">
+                <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=500&q=80" alt="Áo hoodie" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Short Thể Thao</div>
-                    <div class="product-desc">Chất liệu dù thấm hút mồ hôi, thích hợp tập gym, chạy bộ.</div>
-                    <div class="product-price">180.000đ</div>
+                    <div class="product-title">Áo Hoodie Nỉ Phom Rộng</div>
+                    <div class="product-desc">Vải nỉ bông dày dặn, có nón phong cách.</div>
+                    <div class="product-price">360.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -519,11 +501,11 @@
 
             <!-- Sản phẩm 8 -->
             <div class="product-card">
-                <img src="an8.jfif" alt="Sản phẩm 8" class="product-img">
+                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=500&q=80" alt="Áo thun đen nữ" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Sweater Nữ Trắng Form Rộng</div>
-                    <div class="product-desc">Áo nỉ chui đầu dễ phối đồ, phong cách Hàn Quốc.</div>
-                    <div class="product-price">340.000đ</div>
+                    <div class="product-title">Áo Thun Đen Nữ Minimalist</div>
+                    <div class="product-desc">Thiết kế tối giản, dễ phối cùng chân váy.</div>
+                    <div class="product-price">180.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -533,10 +515,10 @@
 
             <!-- Sản phẩm 9 -->
             <div class="product-card">
-                <img src="an9.jfif" alt="Sản phẩm 9" class="product-img">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80" alt="Áo blazer nữ" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Blazer Nữ </div>
-                    <div class="product-desc">Khoác ngoài công sở cao cấp, may 2 lớp đứng form.</div>
+                    <div class="product-title">Áo Blazer Nữ Hàn Quốc</div>
+                    <div class="product-desc">Phom dáng chuẩn, phù hợp công sở và đi chơi.</div>
                     <div class="product-price">620.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
@@ -547,11 +529,11 @@
 
             <!-- Sản phẩm 10 -->
             <div class="product-card">
-                <img src="an10.jfif" alt="Sản phẩm 10" class="product-img">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Váy múa/thời trang" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Jogger Nam Trắng</div>
-                    <div class="product-desc">Quần nỉ bo gấu năng động, phù hợp đi chơi, dạo phố.</div>
-                    <div class="product-price">310.000đ</div>
+                    <div class="product-title">Đầm Dạo Phố Mùa Hè</div>
+                    <div class="product-desc">Chất liệu voan nhẹ nhàng, thoáng mát.</div>
+                    <div class="product-price">390.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -559,19 +541,13 @@
                 </div>
             </div>
 
-        </div>
-
-        <!-- ================= MỤC 2: THỜI TRANG THỊNH HÀNH (10 SẢN PHẨM) ================= -->
-        <h2 class="section-title" id="trending">🌟 Thịnh Hành</h2>
-        <div class="product-grid">
-
             <!-- Sản phẩm 11 -->
             <div class="product-card">
-                <img src="an11.jfif" alt="Sản phẩm 11" class="product-img">
+                <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=500&q=80" alt="Đầm dạ hội" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Cardigan Len </div>
-                    <div class="product-desc">Họa tiết kẻ ngang hot trend, chất len mềm mịn.</div>
-                    <div class="product-price">360.000đ</div>
+                    <div class="product-title">Đầm Dự Tiệc Sang Trọng</div>
+                    <div class="product-desc">Thiết kế ôm dáng tôn vinh đường cong.</div>
+                    <div class="product-price">750.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -581,11 +557,11 @@
 
             <!-- Sản phẩm 12 -->
             <div class="product-card">
-                <img src="an12.jfif" alt="Sản phẩm 12" class="product-img">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80" alt="Thời trang cao cấp" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Tây Nam Trắng Hàn Quốc</div>
-                    <div class="product-desc">Form ôm vừa vặn, vải co giãn cao cấp không nhăn.</div>
-                    <div class="product-price">420.000đ</div>
+                    <div class="product-title">Áo Len Cổ Lọ Thu Đông</div>
+                    <div class="product-desc">Vải len dệt kim mềm mại, không gây ngứa.</div>
+                    <div class="product-price">450.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -595,11 +571,11 @@
 
             <!-- Sản phẩm 13 -->
             <div class="product-card">
-                <img src="an13.jfif" alt="Sản phẩm 13" class="product-img">
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=500&q=80" alt="Áo cardigan" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Croptop Nữ Đỏ Ôm Body</div>
-                    <div class="product-desc">Chất thun gân thun co giãn tốt, khoe dáng cá tính.</div>
-                    <div class="product-price">190.000đ</div>
+                    <div class="product-title">Áo Khoác Cardigan Nữ</div>
+                    <div class="product-desc">Phong cách nhẹ nhàng, màu sắc pastel.</div>
+                    <div class="product-price">320.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -609,11 +585,11 @@
 
             <!-- Sản phẩm 14 -->
             <div class="product-card">
-                <img src="an14.jfif" alt="Sản phẩm 14" class="product-img">
+                <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=500&q=80" alt="Áo thun hoa văn" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Khoác Bomber </div>
-                    <div class="product-desc">Phong cách đường phố mạnh mẽ, chèn lót gió 2 lớp.</div>
-                    <div class="product-price">550.000đ</div>
+                    <div class="product-title">Áo Sơ Mi Họa Tiết Caro</div>
+                    <div class="product-desc">Vải thô đũi mát mẻ, phom unisex rộng rãi.</div>
+                    <div class="product-price">290.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -623,11 +599,11 @@
 
             <!-- Sản phẩm 15 -->
             <div class="product-card">
-                <img src="an15.jfif" alt="Sản phẩm 15" class="product-img">
+                <img src="https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=500&q=80" alt="Quần jeans ống rộng" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Đầm Maxi Đi Biển</div>
-                    <div class="product-desc">Chất voan tơ mềm mại, nhẹ nhàng và nữ tính.</div>
-                    <div class="product-price">480.000đ</div>
+                    <div class="product-title">Quần Jeans Nữ Ống Rộng</div>
+                    <div class="product-desc">Lưng cao hách dáng, phong cách Y2K.</div>
+                    <div class="product-price">380.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -637,11 +613,11 @@
 
             <!-- Sản phẩm 16 -->
             <div class="product-card">
-                <img src="an16.jfif" alt="Sản phẩm 16" class="product-img">
+                <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=500&q=80" alt="Váy hoa nhí" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Tanktop Nam Thể Thao</div>
-                    <div class="product-desc">Thiết kế nách rộng khoẻ khoắn, thoáng khí cực tốt.</div>
-                    <div class="product-price">160.000đ</div>
+                    <div class="product-title">Váy Hoa Nhí Vintage</div>
+                    <div class="product-desc">Họa tiết xinh xắn, chất lụa tơ tằm mềm mại.</div>
+                    <div class="product-price">410.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -651,11 +627,11 @@
 
             <!-- Sản phẩm 17 -->
             <div class="product-card">
-                <img src="an17.jfif" alt="Sản phẩm 17" class="product-img">
+                <img src="https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=500&q=80" alt="Quần kaki nam" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo hoodi</div>
-                    <div class="product-desc">Chân váy ngắn có quần trong an toàn, dễ mix đồ.</div>
-                    <div class="product-price">230.000đ</div>
+                    <div class="product-title">Quần Kaki Nam Tối Màu</div>
+                    <div class="product-desc">Phom đứng thanh lịch, co giãn nhẹ.</div>
+                    <div class="product-price">399.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -665,11 +641,11 @@
 
             <!-- Sản phẩm 18 -->
             <div class="product-card">
-                <img src="an18.jfif" alt="Sản phẩm 18" class="product-img">
+                <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=500&q=80" alt="Áo thun streetwear" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Khoác Da</div>
-                    <div class="product-desc">Hàng thiết kế cao cấp, ấm áp cho ngày sang đông.</div>
-                    <div class="product-price">890.000đ</div>
+                    <div class="product-title">Áo Thun Streetwear Oversize</div>
+                    <div class="product-desc">In hình cá tính, phom rộng tay lỡ.</div>
+                    <div class="product-price">250.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -679,11 +655,11 @@
 
             <!-- Sản phẩm 19 -->
             <div class="product-card">
-                <img src="an19.jfif" alt="Sản phẩm 19" class="product-img">
+                <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=500&q=80" alt="Áo nỉ sweater" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Shorts Nữ </div>
-                    <div class="product-desc">Cắt gấu cá tính, chất jean dày dặn chuẩn form.</div>
-                    <div class="product-price">220.000đ</div>
+                    <div class="product-title">Áo Sweater Nỉ Cổ Tròn</div>
+                    <div class="product-desc">Vải nỉ chân cua, giặt không xù lông.</div>
+                    <div class="product-price">310.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -693,11 +669,11 @@
 
             <!-- Sản phẩm 20 -->
             <div class="product-card">
-                <img src="an20.jfif" alt="Sản phẩm 20" class="product-img">
+                <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=500&q=80" alt="Bộ đồ thể thao" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Thun Local Brand In Hình</div>
-                    <div class="product-desc">Hình in phản quang cao cấp, chất vải cotton 2 chiều.</div>
-                    <div class="product-price">270.000đ</div>
+                    <div class="product-title">Bộ Đồ Thể Thao Nam</div>
+                    <div class="product-desc">Co giãn linh hoạt, thích hợp tập gym & chạy bộ.</div>
+                    <div class="product-price">480.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -705,19 +681,13 @@
                 </div>
             </div>
 
-        </div>
-
-        <!-- ================= MỤC 3: GIẢM GIÁ (10 SẢN PHẨM) ================= -->
-        <h2 class="section-title" id="sale">🏷️ Giảm Giá Khuyến Mãi</h2>
-        <div class="product-grid">
-
             <!-- Sản phẩm 21 -->
             <div class="product-card">
-                <img src="an21.jfif" alt="Sản phẩm 21" class="product-img">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80" alt="Áo sơ mi họa tiết" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Phông Trắng Basic Sale 50%</div>
-                    <div class="product-desc">Mẫu áo cổ điển không bao giờ lỗi mốt, cotton mát lịm.</div>
-                    <div class="product-price">120.000đ <s style="font-size:12px; color:#888;">240.000đ</s></div>
+                    <div class="product-title">Áo Sơ Mi Đi Biển Tropic</div>
+                    <div class="product-desc">Họa tiết nhiệt đới rực rỡ, vải xô mát mẻ.</div>
+                    <div class="product-price">260.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -727,11 +697,11 @@
 
             <!-- Sản phẩm 22 -->
             <div class="product-card">
-                <img src="an22.jfif" alt="Sản phẩm 22" class="product-img">
+                <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=500&q=80" alt="Áo măng tô" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Nỉ Cổ Tròn Sale</div>
-                    <div class="product-desc">Xả kho cuối mùa, nỉ chân cua mặc cực êm.</div>
-                    <div class="product-price">199.000đ <s style="font-size:12px; color:#888;">350.000đ</s></div>
+                    <div class="product-title">Áo Khoác Măng Tô Dạ</div>
+                    <div class="product-desc">Dáng dài Hàn Quốc, tôn vẻ thanh lịch.</div>
+                    <div class="product-price">890.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -741,11 +711,11 @@
 
             <!-- Sản phẩm 23 -->
             <div class="product-card">
-                <img src="a23.jfif" alt="Sản phẩm 23" class="product-img">
+                <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=500&q=80" alt="Bộ trang phục nữ" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Kaki Ống Rộng</div>
-                    <div class="product-desc">Giảm giá sốc mùa hè, chất kaki mềm nhẹ.</div>
-                    <div class="product-price">210.000đ <s style="font-size:12px; color:#888;">380.000đ</s></div>
+                    <div class="product-title">Set Bộ Công Sở Nữ</div>
+                    <div class="product-desc">Áo kèm chân váy đồng bộ sang trọng.</div>
+                    <div class="product-price">680.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -755,11 +725,11 @@
 
             <!-- Sản phẩm 24 -->
             <div class="product-card">
-                <img src="an24.jfif" alt="Sản phẩm 24" class="product-img">
+                <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=500&q=80" alt="Áo phông xám" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo thun</div>
-                    <div class="product-desc">Khuyến mãi cực lớn, chất liệu nhung tuyết mịn.</div>
-                    <div class="product-price">100.000đ <s style="font-size:12px; color:#888;">450.000đ</s></div>
+                    <div class="product-title">Áo Phông Xám Melange</div>
+                    <div class="product-desc">Chất vải mềm mịn, không bai dão sau giặt.</div>
+                    <div class="product-price">210.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -769,11 +739,11 @@
 
             <!-- Sản phẩm 25 -->
             <div class="product-card">
-                <img src="an25.jfif" alt="Sản phẩm 25" class="product-img">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=500&q=80" alt="Trang phục cá tính" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo thun Cổ Tàu</div>
-                    <div class="product-desc">Chất đũi thoáng mát, giảm giá dọn kho.</div>
-                    <div class="product-price">99.000đ <s style="font-size:12px; color:#888;">300.000đ</s></div>
+                    <div class="product-title">Chân Váy Xòe Xếp Ply</div>
+                    <div class="product-desc">Chất vải tuyết mưa cao cấp, dáng chuẩn.</div>
+                    <div class="product-price">270.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -783,11 +753,11 @@
 
             <!-- Sản phẩm 26 -->
             <div class="product-card">
-                <img src="an26.jfif" alt="Sản phẩm 26" class="product-img">
+                <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=500&q=80" alt="Áo sơ mi oxford" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Bộ Đồ Mặc Nhà </div>
-                    <div class="product-desc">Chất lụa phi bóng cao cấp, mát mịn dịu nhẹ.</div>
-                    <div class="product-price">120.000đ <s style="font-size:12px; color:#888;">400.000đ</s></div>
+                    <div class="product-title">Áo Sơ Mi Oxford Xanh Biển</div>
+                    <div class="product-desc">Vải Oxford dày dặn, đứng phom nam tính.</div>
+                    <div class="product-price">370.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -797,11 +767,11 @@
 
             <!-- Sản phẩm 27 -->
             <div class="product-card">
-                <img src="an27.jfif" alt="Sản phẩm 27" class="product-img">
+                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=500&q=80" alt="Suit vest nam" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Len Cổ Lọ</div>
-                    <div class="product-desc">Mẫu len ấm cho mùa lạnh, ưu đãi giảm 40%.</div>
-                    <div class="product-price">120.000đ <s style="font-size:12px; color:#888;">370.000đ</s></div>
+                    <div class="product-title">Bộ Suit Vest Nam Cao Cấp</div>
+                    <div class="product-desc">Cắt may tinh tế, may 2 lớp cao cấp.</div>
+                    <div class="product-price">1.250.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -811,11 +781,11 @@
 
             <!-- Sản phẩm 28 -->
             <div class="product-card">
-                <img src="an28.jfif" alt="Sản phẩm 28" class="product-img">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=80" alt="Váy maxi" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Gilet </div>
-                    <div class="product-desc">Khoác ngoài cá tính, chất kaki 2 lớp chắc chắn.</div>
-                    <div class="product-price">150.000đ <s style="font-size:12px; color:#888;">320.000đ</s></div>
+                    <div class="product-title">Đầm Maxi Đi Biển Nữ</div>
+                    <div class="product-desc">Thướt tha nữ tính, phù hợp chụp ảnh du lịch.</div>
+                    <div class="product-price">430.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -825,11 +795,11 @@
 
             <!-- Sản phẩm 29 -->
             <div class="product-card">
-                <img src="an29.jfif" alt="Sản phẩm 29" class="product-img">
+                <img src="https://images.unsplash.com/photo-1508427953056-b00b8d78ebf5?auto=format&fit=crop&w=500&q=80" alt="Áo ba lỗ thể thao" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Quần Short Kaki Nam </div>
-                    <div class="product-desc">Thiết kế ngang gối lịch sự, vải dày không xù.</div>
-                    <div class="product-price">165.000đ <s style="font-size:12px; color:#888;">290.000đ</s></div>
+                    <div class="product-title">Áo Ba Lỗ Thể Thao Tanktop</div>
+                    <div class="product-desc">Chất liệu thun lạnh, thoáng khí tối đa.</div>
+                    <div class="product-price">150.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
@@ -839,114 +809,46 @@
 
             <!-- Sản phẩm 30 -->
             <div class="product-card">
-                <img src="an30.jfif" alt="Sản phẩm 30" class="product-img">
+                <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=500&q=80" alt="Quần jogger" class="product-img">
                 <div class="product-info">
-                    <div class="product-title">Áo Khoác Gió Chống Nước</div>
-                    <div class="product-desc">Chắn gió và che mưa nhẹ, sale cực ưu đãi.</div>
-                    <div class="product-price">299.000đ <s style="font-size:12px; color:#888;">500.000đ</s></div>
+                    <div class="product-title">Quần Jogger Thể Thao Nỉ</div>
+                    <div class="product-desc">Bo chân năng động, túi khóa kéo tiện lợi.</div>
+                    <div class="product-price">330.000đ</div>
                     <div class="product-actions">
                         <button class="btn-add-cart">Thêm giỏ</button>
                         <button class="btn-buy">Mua ngay</button>
                     </div>
                 </div>
             </div>
-
         </div>
-
-        <!-- ================= BẢNG ĐÁNH GIÁ CỦA KHÁCH HÀNG ================= -->
-        <section class="reviews-section" id="reviews">
-            <h2 class="section-title" style="margin-top:0;">⭐ Đánh Giá Của Khách Hàng</h2>
-            
-            <div class="satisfaction-score">
-                <div class="score-num">4.9 / 5</div>
-                <div>
-                    <div class="stars">★★★★★</div>
-                    <p>Mức độ hài lòng của khách hàng (Dựa trên 1,250+ đánh giá)</p>
-                </div>
-            </div>
-
-            <div class="review-grid">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <div class="reviewer-name">Nguyễn Văn A</div>
-                    <p>"Vải áo chất lượng lắm, giao hàng nhanh. Tone đỏ trắng đẹp đúng như hình mẫu!"</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <div class="reviewer-name">Trần Thị B</div>
-                    <p>"Áo sơ mi trắng form chuẩn, mặc đi làm rất ưng ý. Sẽ tiếp tục ủng hộ shop."</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★☆</div>
-                    <div class="reviewer-name">Lê Hoàng C</div>
-                    <p>"Quần jean vừa vặn, giao đúng size. Đóng gói hàng cẩn thận 5 sao."</p>
-                </div>
-            </div>
-        </section>
-
     </main>
 
     <!-- FOOTER -->
     <footer>
-        <p>© 2026 RedWhite Fashion - Thương Hiệu Thời Trang Đỏ & Trắng. All rights reserved.</p>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>REDWHITE FASHION</h4>
+                <p>Thương hiệu thời trang ứng dụng dành cho giới trẻ năng động.</p>
+                <p>Địa chỉ: Đường Nguyễn Viết Xuân, TP. Vinh, Nghệ An</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ Trợ Khách Hàng</h4>
+                <ul>
+                    <li><a href="#">Hướng dẫn mua hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả 30 ngày</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên Hệ</h4>
+                <p>Hotline: 0987.654.321</p>
+                <p>Email: hotro@redwhitefashion.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 REDWHITE FASHION. Tất cả quyền được bảo lưu.
+        </div>
     </footer>
 
-    <!-- MODAL ĐĂNG NHẬP -->
-    <div class="modal" id="loginModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
-            <h3 style="color:var(--primary-red); margin-bottom: 15px;">Đăng Nhập Tài Khoản</h3>
-            <form onsubmit="event.preventDefault(); closeModal('loginModal'); alert('Đăng nhập thành công!');">
-                <div class="form-group">
-                    <label>Email / Số điện thoại</label>
-                    <input type="text" required>
-                </div>
-                <div class="form-group">
-                    <label>Mật khẩu</label>
-                    <input type="password" required>
-                </div>
-                <button type="submit" class="btn-submit">Đăng Nhập</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL ĐĂNG KÝ -->
-    <div class="modal" id="registerModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('registerModal')">&times;</span>
-            <h3 style="color:var(--primary-red); margin-bottom: 15px;">Tạo Tài Khoản Mới</h3>
-            <form onsubmit="event.preventDefault(); closeModal('registerModal'); alert('Đăng ký thành công!');">
-                <div class="form-group">
-                    <label>Họ và Tên</label>
-                    <input type="text" required>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" required>
-                </div>
-                <div class="form-group">
-                    <label>Mật khẩu</label>
-                    <input type="password" required>
-                </div>
-                <button type="submit" class="btn-submit">Đăng Ký</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT ĐIỀU KHIỂN MODAL POPUP -->
-    <script>
-        function openModal(id) {
-            document.getElementById(id).style.display = 'flex';
-        }
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-        // Đóng modal khi click ra ngoài
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
-            }
-        }
-    </script>
 </body>
 </html>
